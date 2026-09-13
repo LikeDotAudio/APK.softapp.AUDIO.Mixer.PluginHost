@@ -1,0 +1,13 @@
+{
+  "id": "PluginHost",
+  "name": "Plugin Host & Console",
+  "icon": "\ud83d\udda5\ufe0f",
+  "group": "Pipeline",
+  "subGroup": "01 \u00b7 Event",
+  "kind": "web",
+  "class": "execution",
+  "description": "EVENT: PLUGIN HOST & CONSOLE \u2014 console channel surface & plugin host container (oaPlugin, useOaPlugin) for modular audio processing.",
+  "topic": "APK.audio/Gui/Display/PluginHost",
+  "autostart": false,
+  "app": "APK:Softapps/AUDIO.PluginHost/index.html"
+}
