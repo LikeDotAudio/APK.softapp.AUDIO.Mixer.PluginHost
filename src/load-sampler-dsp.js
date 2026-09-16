@@ -88,10 +88,10 @@ OS.SAMPLER_DSP_PLUGINS = ['comp', 'drive', 'gate', 'eq', 'reverb', 'delay',
 
 /* Where the Sampler is, from the WEB PORTAL — which is what the shell is a
    folder inside, and is one level short of the checkout. `APK:Softapps` moved
-   under `APK:DOCKERS/APK:audio:WebPortal/` when the tree was split (PLAN-345.01)
+   under `APK:PODS/APK:audio:WebPortal/` when the tree was split (PLAN-345.01)
    and this prefix is that move; without it every path below is one directory
    too shallow. */
-OS.SAMPLER_DSP_PORTAL = 'APK:DOCKERS/APK:audio:WebPortal/SRC';
+OS.SAMPLER_DSP_PORTAL = 'APK:PODS/APK:audio:WebPortal/SRC';
 
 /* Where a repository path resolves from, which is not the same question in the
    two places the shell runs, and the two ANSWERS ARE NOT THE SAME DEPTH.
