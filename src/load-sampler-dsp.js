@@ -90,8 +90,9 @@ OS.SAMPLER_DSP_PLUGINS = ['comp', 'drive', 'gate', 'eq', 'reverb', 'delay',
    folder inside, and is one level short of the checkout. `APK:Softapps` moved
    under `APK:PODS/APK:audio:WebPortal/` when the tree was split (PLAN-345.01)
    and this prefix is that move; without it every path below is one directory
-   too shallow. */
-OS.SAMPLER_DSP_PORTAL = 'APK:PODS/APK:audio:WebPortal/SRC';
+   too shallow. The portal is `APK:web:Static` since it became its own
+   repository in the pod root (2026-09-17). */
+OS.SAMPLER_DSP_PORTAL = 'APK:PODS/POD:APK/APK:web:Static/SRC';
 
 /* Where a repository path resolves from, which is not the same question in the
    two places the shell runs, and the two ANSWERS ARE NOT THE SAME DEPTH.
