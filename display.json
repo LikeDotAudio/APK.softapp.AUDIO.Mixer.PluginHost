@@ -9,5 +9,5 @@
   "description": "EVENT: PLUGIN HOST & CONSOLE \u2014 console channel surface & plugin host container (oaPlugin, useOaPlugin) for modular audio processing.",
   "topic": "APK.audio/Gui/Display/PluginHost",
   "autostart": false,
-  "app": "APK:Softapps/AUDIO.PluginHost/index.html"
+  "app": "APK:Softapps/AUDIO/AUDIO.Mixer.PluginHost/index.html"
 }
