@@ -27,7 +27,8 @@ used to sit in `src/` were copies of the Sampler's own components. They were rem
 (2026-09-26), because a copy that nothing loads drifts, and a grep then reads it as live. The source
 is `AUDIO.Sampler/` under `libControl/Effects/PluginHost/`.
 
-Four files stay in `src/` because the Sampler has no namesake for them. `mixer-fx-panel.js` and
-`mixer-inserts.js` are older copies of `OS/Mixer/dsp/` files of the same name, and have drifted from
-them. `load-sampler-dsp.js` and `load-sampler-gui.js` are copies of loaders the OS no longer carries.
-None of the four is loaded by anything.
+The four files that stayed after that — `mixer-fx-panel.js` and `mixer-inserts.js` (drifted copies
+of `OS/Mixer/dsp/` files of the same name) and `load-sampler-dsp.js` / `load-sampler-gui.js` (copies
+of loaders the OS replaced with `OS/Mixer/dsp/sampler-package.js`) — were removed by PLAN-3375.01
+(2026-09-27); nothing loaded them. The stub has no `src/` any more. If this stub ever needs the FX panel or the
+inserts, it imports the OS module rather than carrying a copy.
