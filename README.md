@@ -77,4 +77,4 @@ What this repo actually does, and where:
 4. **The back end measures once; a panel reads a frame.** The component this stub points at is a plugin under the Sampler's plugin contract: the DSP writes its meters into one `Float32Array` allocated at startup, and a front panel reads slots out of it and never names an audio node. Where: `AUDIO.Sampler/libControl/Effects/PluginHost/oaPlugin.js` (the frame) and `useOaPlugin.js` (the four hooks a panel is allowed). This is a property of the Sampler's code, not of anything in this repo.
 
 Where the doctrine in `Documentation/🏛Philosophy/Soft Apps/` says otherwise, the code above is what
-runs; the differences are listed in `Documentation/Issues/KNOWN_ISSUES.md`.
+runs; the differences are listed in `Documentation/🔍Audits/KNOWN_ISSUES.md`.
