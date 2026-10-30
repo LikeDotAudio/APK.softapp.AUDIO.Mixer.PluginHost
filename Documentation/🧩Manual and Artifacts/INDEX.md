@@ -7,5 +7,6 @@ How to use it and how it is built.
 <!-- wiki:index -->
 | Page | What |
 |---|---|
-| [ARCHITECTURE_NOTES.md](ARCHITECTURE_NOTES.md) | Architecture Notes & Technical Specs — AUDIO.Mixer.PluginHost |
+| [ARCHITECTURE.md](ARCHITECTURE.md) | Architecture — AUDIO.Mixer.PluginHost |
+| [SMOKE.md](SMOKE.md) | Smoke test — AUDIO.Mixer.PluginHost |
 <!-- /wiki:index -->
