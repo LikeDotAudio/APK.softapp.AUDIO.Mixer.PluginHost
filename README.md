@@ -78,3 +78,7 @@ What this repo actually does, and where:
 
 Where the doctrine in `Documentation/🏛Philosophy/Soft Apps/` says otherwise, the code above is what
 runs; the differences are listed in `Documentation/🔍Audits/KNOWN_ISSUES.md`.
+
+<!-- wiki:smoke -->
+**Smoke test** — ✅ PASS 2/2 since 2026-10-30 12:50 EDT — [results](Documentation/%F0%9F%A7%A9Manual%20and%20Artifacts/SMOKE.md)
+<!-- /wiki:smoke -->
