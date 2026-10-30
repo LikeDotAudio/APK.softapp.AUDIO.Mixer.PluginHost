@@ -4,20 +4,51 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PluginHost.Like.Audio — Plugin Host & Console</title>
-  <link rel="stylesheet" href="../../APK:FrontEnd/styles/apkos.css">
   <style>
-    body { margin: 0; background: #1e1e1e; color: #ffffff; font-family: Inter, system-ui, sans-serif; }
-    #root { padding: 1.5rem; height: 100vh; box-sizing: border-box; }
+    /* Tier 1 — palette. The only literal colours on this page. */
+    :root {
+      --pal-ink-900: #121212; --pal-ink-800: #1a1a1a; --pal-ink-600: #2c2c2c;
+      --pal-ink-300: #888888; --pal-ink-100: #e0e0e0; --pal-paper: #fafafa;
+      --pal-paper-200: #e6e6e6; --pal-ink-700: #444444; --pal-white: #ffffff; --pal-orange: rgb(244, 144, 44);
+    }
+    /* Tier 2 — semantic tokens; components read only these. Dark by default (the OS shell is dark). */
+    :root {
+      --surface: var(--pal-ink-900); --surface-raised: var(--pal-ink-800);
+      --border: var(--pal-ink-600); --text: var(--pal-ink-100);
+      --text-muted: var(--pal-ink-300); --accent: var(--pal-orange);
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --surface: var(--pal-paper); --surface-raised: var(--pal-white);
+        --border: var(--pal-paper-200); --text: var(--pal-ink-900);
+        --text-muted: var(--pal-ink-700);
+      }
+    }
+    body { margin: 0; background: var(--surface); color: var(--text); font-family: Inter, system-ui, sans-serif; }
+    #root { padding: 1.5rem; min-height: 100vh; box-sizing: border-box; }
+    header { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: space-between; align-items: baseline;
+             border-bottom: 1px solid var(--border); padding-bottom: 1rem; margin-bottom: 1rem; }
+    h1 { margin: 0; font-size: 1.25rem; font-weight: 600; }
+    .sub { font-size: .85rem; color: var(--text-muted); }
+    .notice { max-width: 40rem; background: var(--surface-raised); border: 1px solid var(--border);
+              border-left: 3px solid var(--accent); border-radius: 6px; padding: 1rem 1.25rem; line-height: 1.5; }
+    .notice code { font-size: .85em; }
+    a { color: var(--accent); }
   </style>
 </head>
 <body>
   <div id="root">
-    <header style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #333; padding-bottom:1rem; margin-bottom:1rem;">
-      <h1 style="margin:0; font-size:1.25rem; font-weight:600;">🖥️ PluginHost.Like.Audio</h1>
-      <span style="font-size:0.85rem; color:#888;">Plugin Host & Console</span>
+    <header>
+      <h1>🖥️ PluginHost.Like.Audio</h1>
+      <span class="sub">Plugin Host & Console</span>
     </header>
     <main id="app-viewport">
-      <!-- Plugin Host & Console Viewport -->
+      <div class="notice" role="status">
+        <strong>Not built here yet.</strong> This app has no interface or engine of its own.
+        The plugin host runs today inside the Sampler:
+        <code>AUDIO.Sampler/libControl/Effects/PluginHost/oaPlugin.js</code>.
+        <a href="../AUDIO.Sampler/">Open the Sampler</a>.
+      </div>
     </main>
   </div>
 </body>

@@ -1,13 +1,14 @@
 {
   "id": "PluginHost",
   "name": "Plugin Host & Console",
-  "icon": "\ud83d\udda5\ufe0f",
+  "icon": "🖥️",
   "group": "Pipeline",
-  "subGroup": "01 \u00b7 Event",
+  "subGroup": "01 · Event",
   "kind": "web",
   "class": "execution",
-  "description": "EVENT: PLUGIN HOST & CONSOLE \u2014 console channel surface & plugin host container (oaPlugin, useOaPlugin) for modular audio processing.",
-  "topic": "APK.audio/Gui/Display/PluginHost",
+  "description": "EVENT: PLUGIN HOST & CONSOLE — PLACEHOLDER: no interface or engine in this repo yet, and its page says so. The plugin host runs today inside AUDIO.Sampler (AUDIO.Sampler/libControl/Effects/PluginHost/oaPlugin.js).",
   "autostart": false,
-  "app": "APK:Softapps/AUDIO/AUDIO.Mixer.PluginHost/index.html"
+  "app": "APK:Softapps/AUDIO/AUDIO.Mixer.PluginHost/index.html",
+  "entry": "index.html",
+  "tech": "web"
 }
