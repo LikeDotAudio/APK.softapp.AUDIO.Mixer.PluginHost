@@ -3,6 +3,6 @@
   "icon": "🖥️",
   "group": "Pipeline",
   "subGroup": "01 · Event",
-  "description": "EVENT: PLUGIN HOST & CONSOLE — a pointer: this tile opens AUDIO.Sampler, the home of the plugin host and its generated console surfaces (look for any effect panel in the rack (each is a plugin front panel)). Nothing is built in this repo.",
-  "app": "APK:Softapps/AUDIO/AUDIO.Sampler/index.html"
+  "description": "EVENT: PLUGIN HOST & CONSOLE — a pointer: this tile opens AUDIO.Sampler, the home of the plugin host and its generated console surfaces (it opens on #/plugins)). Nothing is built in this repo.",
+  "app": "APK:Softapps/AUDIO/AUDIO.Sampler/index.html#/plugins"
 }

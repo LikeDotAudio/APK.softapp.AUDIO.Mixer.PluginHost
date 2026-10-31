@@ -3,7 +3,7 @@
 How to use this entry, and how it works.
 
 ## Using it
-* **Open it**: the Launch Pad tile *Plugin Host & Console*. It opens AUDIO.Sampler (`APK:Softapps/AUDIO/AUDIO.Sampler/index.html`) in a window; inside it, look for any effect panel in the rack (each is a plugin front panel).
+* **Open it**: the Launch Pad tile *Plugin Host & Console*. It opens AUDIO.Sampler at its deep link `APK:Softapps/AUDIO/AUDIO.Sampler/index.html#/plugins`, on that view.
 * **To change the tile**: edit `display.json`, then regenerate the snapshot
   (`python3 PODS/POD.THIN/WEB.Frontend-Assets/.apk.scripts/build_os_manifests.py`).
 * **To change the plugin host and its generated console surfaces**: work in AUDIO.Sampler (`libControl/Effects/PluginHost/`) and run its `./build.sh`.
@@ -12,7 +12,7 @@ How to use this entry, and how it works.
 
 | File | What it is | Read by |
 |---|---|---|
-| `display.json` | `name`, `icon`, `group`, `subGroup`, `description`, and `app` — the Sampler's page as a portal path | `walk_project()` → `place_app()` in `PODS/POD.THIN/WEB.OsApi/SRC/server.py` |
+| `display.json` | `name`, `icon`, `group`, `subGroup`, `description`, and `app` — the Sampler's page as a portal path plus the deep link `#/plugins` | `walk_project()` → `place_app()` in `PODS/POD.THIN/WEB.OsApi/SRC/server.py` |
 | `README.md` | The front door | people |
 | `Documentation/` | This wiki | — |
 
@@ -37,7 +37,7 @@ for root in m.project_apps()['roots']: walk(root)
 EOF
 ```
 
-It must print one node with `"tech": "folder"` and `"app": "APK:Softapps/AUDIO/AUDIO.Sampler/index.html"`, and
+It must print one node with `"tech": "folder"` and `"app": "APK:Softapps/AUDIO/AUDIO.Sampler/index.html#/plugins"`, and
 `PODS/POD.THIN/Softapps/AUDIO/AUDIO.Sampler/index.html` must exist.
 
 ## History that explains the shape
