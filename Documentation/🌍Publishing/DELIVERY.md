@@ -7,7 +7,7 @@ How it is built, tested and shipped, and where it lands.
 | Build | Nothing to build: `display.json` is read as it is. | n/a |
 | Test | Nothing executable. The tile is checked by running the walker (ARCHITECTURE.md, "Check it"); the Sampler's own tests are in `AUDIO.Sampler/test/` (`npm test` there). | by hand |
 | Commit / push | Its own git repo (`origin` `https://github.com/LikeDotAudio/APK.softapp.AUDIO.Mixer.PluginHost.git`), a submodule of APK.audio at `PODS/POD.THIN/Softapps/AUDIO/AUDIO.Mixer.PluginHost`. `.apk.scripts/deploy_all.py` at the monorepo root pushes every submodule and bumps the pointers. | by hand (operator runs the script) |
-| Site | The monorepo's deploy (`PODS/POD.THIN/WEB.Frontend-Assets/.apk.scripts/deploy.py`) uploads the whole `PODS/POD.THIN/Softapps` tree to `APK:Softapps/`. | on push |
+| Site | The monorepo's deploy (`.apk.scripts/deploy.py (root)`) uploads the whole `PODS/POD.THIN/Softapps` tree to `APK:Softapps/`. | on push |
 | Bench image | `PODS/POD.THIN/WEB.Frontend-Assets/Docker/Dockerfile` copies `PODS/POD.THIN/Softapps` into `/srv/www/Softapps`; Storage-Portal (:8080) proxies `/APK:Softapps/` to it (PLAN-3421.01). Rebuild with `up-stack.sh WEB.Frontend-Assets`. | no |
 | Menu | `WEB.OsApi` walks the checkout into `OS/system/project-apps.json` (`build_os_manifests.py` writes the static snapshot). | when the OsApi rewalks |
 
