@@ -1,37 +1,34 @@
 # AUDIO.Mixer.PluginHost
 
-> 🎵 **Plugin Host & Console** — Plugin host — the contract every Sampler effect is built on. This repo is a **placeholder page**: it registers the app in
-> the APK.audio menu and draws an empty viewport. The working code lives once, in `AUDIO.Sampler`.
+> 🖥️ **Plugin Host & Console** — a Launch Pad pointer. This folder holds a `display.json` and its wiki: no page and no code.
+> Its tile opens **AUDIO.Sampler**, the home of the plugin host and its generated console surfaces.
 
 ---
 
 ## 🧩 Architectural Role
-* **Family**: AUDIO softapp (stub) — `PODS/POD.THIN/Softapps/AUDIO/`
-* **Category**: Plugin host / console surface
-* **Pipeline Stage**: `01` — from `subGroup` `"01 · Event"` (`OS/system/project-apps.json`).
+* **Family**: AUDIO — `PODS/POD.THIN/Softapps/AUDIO/`
+* **Launch Pad**: group `Pipeline`, sub-group `01 · Event` (`display.json`).
+* **The tile**: `display.json` says `"app": "APK:Softapps/AUDIO/AUDIO.Sampler/index.html"`, a portal address. `place_app()` in
+  `PODS/POD.THIN/WEB.OsApi/SRC/server.py` carries a portal-path `app` onto the tile, and the Launch Pad frames it
+  (`OS.projectAppUrl`, `OS/Apps/Project/mount-project-app/`). It is the same pointer form `AUDIO.reader` uses; a folder that
+  points at an OS **window** says `"route"` instead (`HARDWARE.Bluetooth`), or has no manifest and is named by the OS
+  display's `"launcher"` (`CAPTURE.Extractor`, `HARDWARE.BareMetal`). The Sampler has no OS window, so the page address is the stable
+  name for it. Inside the Sampler, look for any effect panel in the rack (each is a plugin front panel).
+
+Until 2026-10-30 this folder carried an `index.html`: a placeholder page ("Not built here yet") with its own copy of the palette tokens and a sibling link `../AUDIO.Sampler/`.
+The 2026-10-30 architecture audit replaced it with this pointer. The page is at commit `8578c57` (`git show 8578c57:index.html`);
+restoring it, or building a real page here, is a matter of adding `index.html` and pointing `app` at it.
 
 ---
 
-## ⚙️ Repository Overview
-This repository is a standalone git repo, registered as a submodule of the APK.audio monorepo at
-`PODS/POD.THIN/Softapps/AUDIO/AUDIO.Mixer.PluginHost`. It holds three things:
+## Change it
+* **The tile**: edit `display.json`. The walker reads `name`, `icon`, `description`, `group`, `subGroup`, `stage` and `app`;
+  nothing else is written there. Then regenerate the Launch Pad snapshot
+  (`python3 PODS/POD.THIN/WEB.Frontend-Assets/.apk.scripts/build_os_manifests.py`; `--check` reports drift without writing).
+* **The plugin host and its generated console surfaces**: edit `AUDIO.Sampler/libControl/Effects/PluginHost/` and run that repo's `./build.sh` (its tests gate the build).
+* **Bus, ports, config**: none. Nothing here publishes, subscribes, listens or reads a config file.
 
-* `index.html` — `PluginHost.Like.Audio — Plugin Host & Console`: a header and an empty `#app-viewport`. No script, no network, no MQTT.
-* `display.json` — how the app files itself in the menu (`id` `PluginHost`, group `Pipeline`,
-  subGroup `01 · Event`).
-* `Documentation/` — these notes.
-
-There is nothing to build, no config file, no port and no test suite in this repo.
-
----
-
-## 🚀 Usage & Integration
-* **Web Portal Entry**: `/repo/PODS/POD.THIN/Softapps/AUDIO/AUDIO.Mixer.PluginHost/index.html` — the URL the OsApi's
-  project walker gives it in `OS/system/project-apps.json`, under the name *Plugin Host & Console*.
-* **Run it**: open `index.html` in a browser, or through the portal entry above. It draws the header only.
-* **Remote Repository**: `https://github.com/LikeDotAudio/APK.softapp.AUDIO.Mixer.PluginHost.git`
-
-## 📦 Where the code is
+## 📦 Where the code is (in AUDIO.Sampler)
 
 The plugin host / console surface itself is `AUDIO.Sampler/libControl/Effects/PluginHost/`, compiled into `AUDIO.Sampler/dist/app.js` by
 `AUDIO.Sampler/build.mjs` from the file lists in `sources.json`:
@@ -62,25 +59,18 @@ the OS module rather than carrying a copy.
 ---
 
 ## 🏛 Philosophy
+* **One source, no copies.** The code for the plugin host and its generated console surfaces is kept once, in AUDIO.Sampler. This folder carries no copy of code and no copy of
+  the palette, so there is nothing here to drift.
+* **A pointer, not a placeholder.** A tile that opens a notice is a dead end; this one opens the app that does the work.
+* **Kept by design: two tiles, one app.** The Launch Pad shows this tile where people look for this feature and
+  the Sampler's own tile beside it. Both open the one Sampler page, so the duplicate is a name, not a copy.
 
-What this repo actually does, and where:
+Detail: [`Documentation/🏛Philosophy/PRINCIPLES.md`](Documentation/%F0%9F%8F%9BPhilosophy/PRINCIPLES.md).
 
-1. **One source, no copies.** `index.html` loads nothing; the component exists once, in
-   `AUDIO.Sampler/libControl/Effects/PluginHost/`. A copy that nothing loads drifts and then reads as live to a grep —
-   the reason given by PLAN-3324.01 when the copies here were deleted.
-2. **A folder declares itself.** `display.json` sits beside `index.html`, and that is the whole
-   registration: `WEB.OsApi/SRC/server.py` (`walk_project()` → `place_app()`) finds `index.html`,
-   takes `name`, `icon` and `description` from the manifest, and files the stage from `subGroup`.
-   No code in the OS changes to add or remove this app.
-3. **A placeholder says it is a placeholder.** The page draws a title and an empty viewport and
-   claims nothing on the bus — no topic is published, no port is opened (`index.html`).
-4. **The back end measures once; a panel reads a frame.** The component this stub points at is a plugin under the Sampler's plugin contract: the DSP writes its meters into one `Float32Array` allocated at startup, and a front panel reads slots out of it and never names an audio node. Where: `AUDIO.Sampler/libControl/Effects/PluginHost/oaPlugin.js` (the frame) and `useOaPlugin.js` (the four hooks a panel is allowed). This is a property of the Sampler's code, not of anything in this repo.
+**Remote repository**: https://github.com/LikeDotAudio/APK.softapp.AUDIO.Mixer.PluginHost.git — a submodule of the monorepo.
 
-Where the doctrine in `Documentation/🏛Philosophy/Soft Apps/` says otherwise, the code above is what
-runs; the differences are listed in `Documentation/🔍Audits/KNOWN_ISSUES.md`.
-
-## 📚 Documentation
-The wiki: [`Documentation/README.md`](Documentation/README.md) — principles, architecture, delivery, audits.
+## 📚 Wiki
+Principles, architecture and delivery: [Documentation/README.md](Documentation/README.md).
 
 <!-- wiki:smoke -->
 **Smoke test** — ✅ PASS 2/2 since 2026-10-30 12:51 EDT — [results](Documentation/%F0%9F%A7%A9Manual%20and%20Artifacts/SMOKE.md)

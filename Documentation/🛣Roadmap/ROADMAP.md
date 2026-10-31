@@ -1,6 +1,7 @@
 # Roadmap & Development Plans — AUDIO.Mixer.PluginHost
 
 ## 🛣 Current state
-A placeholder page and a `display.json` that files it in the menu; the working code is in
-`AUDIO.Sampler`. No plan for this repo is held here — plans live only in
-`Documentation/🛣Roadmap/roadmap.htm` in the APK.audio monorepo.
+A Launch Pad pointer: `display.json` opens AUDIO.Sampler. No page and no code here.
+
+Plans are not kept here. They live as cards in the APK.audio roadmap,
+`Documentation/🛣Roadmap/roadmap.htm` in the parent repository.
