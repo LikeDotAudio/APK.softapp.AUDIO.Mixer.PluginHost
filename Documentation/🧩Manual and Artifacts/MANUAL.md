@@ -41,5 +41,5 @@ To open the view without the Launch Pad, open this address on the portal:
 
 ## Limits
 - This repository has no page, no program and no settings of its own.
-- The tile works only where AUDIO.Sampler is served.
+- The tile works only where the server also serves AUDIO.Sampler.
 - The screenshot shows the demo kit with no broker connected.
