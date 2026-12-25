@@ -21,3 +21,9 @@ This repository keeps one file that a program reads: `display.json`.
 A renamed deep link key breaks this tile. The test `AUDIO.Sampler/test/deeplink.test.mjs` guards the list.
 
 This repository has no topics, routes, ports, environment variables or exported functions.
+
+## How `app` is recognized
+`app` is a portal path when it starts with `APK:` (or with a root that the published set carries). The test is `is_portal_path` in `PODS/POD.THIN/WEB.OsApi/SRC/osapi/apps.py`. A folder value does not replace `name`, `icon` or `description` when it is empty (`apps.py:118`).
+
+## Audit coverage
+Line-by-line audit of 2026-12-24. Read: `display.json`. The repository has no other first-party source, config or script. `README.md` is documentation and was not read.
