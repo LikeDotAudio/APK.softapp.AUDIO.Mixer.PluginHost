@@ -12,7 +12,7 @@ How to use this entry, and how it works.
 
 | File | What it is | Read by |
 |---|---|---|
-| `display.json` | `name`, `icon`, `group`, `subGroup`, `description`, and `app` — the Sampler's page as a portal path plus the deep link `#/plugins` | `walk_project()` → `place_app()` in `PODS/POD.THIN/WEB.OsApi/SRC/server.py` |
+| `display.json` | `name`, `icon`, `group`, `subGroup`, `description`, and `app` — the Sampler's page as a portal path plus the deep link `#/plugins` | `walk_project()` → `place_app()` in `PODS/POD.THIN/WEB.OsApi/SRC/osapi/apps.py` |
 | `README.md` | The front door | people |
 | `Documentation/` | This wiki | — |
 
@@ -44,3 +44,9 @@ It must print one node with `"tech": "folder"` and `"app": "APK:Softapps/AUDIO/A
 * PLAN-3324.01 (2026-09-26) removed the `src/` copies of Sampler components that once sat here: a copy nothing loads drifts.
 * 2026-10-30 (architecture audit): the placeholder `index.html` went — it was a dead end with its own palette copy and a
   sibling-path link. It is at commit `8578c57`.
+
+## Flow
+1. The walker reads `display.json` and finds no `index.html` (`PODS/POD.THIN/WEB.OsApi/SRC/osapi/apps.py:270`).
+2. `place_app()` copies the portal address `app` onto the tile.
+3. The Launch Pad frames the Sampler page.
+4. `oaApplyDeepLink` reads the hash and raises the view (`AUDIO.Sampler/libControl/App/oaDeepLink.js:55`).
